@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amer Karim — Molar Mass of a Gas</title>
+<style>
+${CSS}
+</style>
+<header>
+  <h1>Amer Karim — Molar Mass of a Gas</h1>
+  <p>كتلة المول من تجربة: كتلة البخار وضغطه وحجمه ودرجة حرارته</p>
+</header>
+<main>
+<section>
+  <h2>1) كتلة المول من القياس</h2>
+  <div class="grid">
+    <div><label for="m">كتلة البخار (g)</label><input id="m" value="0.5"></div>
+    <div><label for="T">درجة الحرارة (K)</label><input id="T" value="373"></div>
+    <div><label for="p">الضغط (Pa)</label><input id="p" value="101325"></div>
+    <div><label for="V">الحجم (cm³)</label><input id="V" value="200"></div>
+  </div>
+  <p class="hint">M = m R T ÷ (p V)، و R = 8.314. الحجم بيتحول لمتر مكعب والكتلة لكيلوجرام جوه الحساب.</p>
+  <p style="margin-top:12px"><button onclick="runM()">احسب</button></p>
+  <div id="mout"></div>
+</section>
+<section>
+  <h2>2) كتلة معلومة من نفس العلاقة</h2>
+  <div class="grid">
+    <div><label for="M2">الكتلة المولية (g/mol)</label><input id="M2" value="76.5142"></div>
+    <div><label for="T2">درجة الحرارة (K)</label><input id="T2" value="373"></div>
+    <div><label for="p2">الضغط (Pa)</label><input id="p2" value="101325"></div>
+    <div><label for="V2">الحجم (cm³)</label><input id="V2" value="200"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runMass()">احسب</button></p>
+  <div id="aout"></div>
+</section>
+<section>
+  <h2>3) كثافة البخار</h2>
+  <div class="grid">
+    <div><label for="M3">الكتلة المولية (g/mol)</label><input id="M3" value="76.5142"></div>
+    <div><label for="T3">درجة الحرارة (K)</label><input id="T3" value="373"></div>
+    <div><label for="p3">الضغط (Pa)</label><input id="p3" value="101325"></div>
+  </div>
+  <p style="margin-top:12px"><button onclick="runDensity()">احسب</button></p>
+  <div id="dout"></div>
+</section>
+<footer>Amer Karim · كتلة المول لغاز · كل رقم من lib.js نفسه اللي الاختبارات بتشتغل عليه</footer>
+</main>
+<script src="lib.js"></script>
+<script>
+function num(id){return Number(document.getElementById(id).value);}
+function fail(id,e){document.getElementById(id).innerHTML='<p class="err">'+e.message+'</p>';}
+function row(t,v){return '<tr><th>'+t+'</th><td class="num">'+v+'</td></tr>';}
+function f(v){return Number(v).toFixed(4);}
+function runM(){
+  try{
+    var e=MolarMassOfAGas.experiment(num('m')/1000,num('T'),num('p'),num('V')/1e6);
+    document.getElementById('mout').innerHTML='<table>'+
+      row('الكتلة المولية (g/mol)',f(e.gramsPerMole))+row('عدد المولات',f(e.moles))+
+      row('كثافة البخار',f(e.gramsPerMole/2))+row('كثافة الغاز (kg/m³)',f(e.density))+'</table>';
+  }catch(e){fail('mout',e);}
+}
+function runMass(){
+  try{
+    var m=MolarMassOfAGas.massOf(num('M2')/1000,num('T2'),num('p2'),num('V2')/1e6);
+    document.getElementById('aout').innerHTML='<div class="big">الكتلة = <span class="ltr">'+(m*1000).toFixed(6)+' g</span></div>';
+  }catch(e){fail('aout',e);}
+}
+function runDensity(){
+  try{
+    var d=MolarMassOfAGas.density(num('M3')/1000,num('T3'),num('p3'));
+    document.getElementById('dout').innerHTML='<div class="big">الكثافة = <span class="ltr">'+f(d)+' kg/m³</span></div>';
+  }catch(e){fail('dout',e);}
+}
+</script>
+</html>

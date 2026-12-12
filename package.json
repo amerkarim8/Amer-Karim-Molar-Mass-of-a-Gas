@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-molar-mass-of-a-gas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Molar mass of a gas by Amer Karim: the mass of one mole from a measured mass, pressure, volume and temperature, with density, vapour density and the mass of a known gas",
+  "type": "commonjs",
+  "scripts": { "test": "node --test" },
+  "license": "MIT",
+  "author": "Amer Karim"
+}
